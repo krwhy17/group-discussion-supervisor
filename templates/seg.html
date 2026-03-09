@@ -1,0 +1,134 @@
+<!--load static path and declare-->
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斷詞系統</title>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="86400">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'KG_web/static/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'KG_web/static/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'KG_web/static/main.css' %}">
+    <script src="{% static 'KG_web/static/jquery.min.js' %}"></script>
+    <script src="{% static 'KG_web/static/bootstrap.min.js' %}"></script>
+    <script src="{% static 'KG_web/static/351_jquery.min.js' %}"></script>
+</head>
+<body>
+
+    <nav class="navbar navbar-inverse">
+      <div class="container-fluid">
+        <div class="navbar-header nav_list">
+          <a class="navbar-brand" href="#">Hyphenation</a>
+        </div>
+
+      </div>
+    </nav>
+
+    <div class="talk_show" id="words">
+        <div class="atalk"><span id="asay">有什麼要幫助您斷詞呢？</span></div>
+    </div>
+
+    <hr>
+    <div style="padding-left:16px; text-align: center;">
+      <h2>Hyphenation Search Bar</h2>
+      <div class="search-container">
+          <input style="width: 50%;height: 40px;" type="text" placeholder="Search.." name="search"  id="talkwords">
+          <button style="width: 3%; height: 40px;" type="submit"  id="talksub"><img src="{% static 'KG_web/static/img/analysis.png' %}" width="90%"></button>
+          <a href="http://127.0.0.1:8000/pie/">
+            <button style="width: 3%; height: 40px;" type="submit"  id="piesub"><img src="{% static 'KG_web/static/img/analysis.png' %}" width="90%"></button>
+          </a>
+       </div>
+    </div>
+
+
+
+
+    <!-- Footer -->
+    <footer class="text-center text-lg-start bg-light text-muted">
+      <!-- Copyright -->
+      <div class="text-center p-4" style=" background-color: #333;margin-top: 3.4%;padding: 1%;">
+        © 2022 XXXX
+      </div>
+      <!-- Copyright -->
+    </footer>
+
+    <script type="text/javascript">      
+        window.onload = function(){
+            var Words = document.getElementById("words");
+            var Q_TalkWords = document.getElementById("talkwords");
+            var TalkSub = document.getElementById("talksub");
+            var PieSub = document.getElementById("piesub");
+
+            function Talk_func() {
+                var str = "";
+                if(Q_TalkWords.value == ""){
+                    return;
+                }
+                str = '<div class="btalk"><span>' + Q_TalkWords.value +'</span></div>' ;
+                Words.innerHTML = Words.innerHTML + str;
+                
+                $.ajax({
+                    url: "http://127.0.0.1:8000/segmentation/", 
+                    type:"post",
+                    data: JSON.stringify({'Q_Talk': Q_TalkWords.value}),
+                    contentType: 'application/json;charset=UTF-8',
+                    processData:false,
+                    success: function(result){
+                        var A_TalkWords = "";
+                        str = '<div class="atalk"><span>' + result +'</span></div>' ;
+                        Words.innerHTML = Words.innerHTML + str;
+                  }
+                });
+                Q_TalkWords.value = '';
+            }
+
+            function Talk_func() {
+                var str = "";
+                if(Q_TalkWords.value == ""){
+                    return;
+                }
+                str = '<div class="btalk"><span>' + Q_TalkWords.value +'</span></div>' ;
+                Words.innerHTML = Words.innerHTML + str;
+                
+                $.ajax({
+                    url: "http://127.0.0.1:8000/pie/", 
+                    type:"post",
+                    data: JSON.stringify({'Q_Talk': Q_TalkWords.value}),
+                    contentType: 'application/json;charset=UTF-8',
+                    processData:false,
+                    success: function(result){
+                        var A_TalkWords = "";
+                        str = '<div class="atalk"><span>' + result +'</span></div>' ;
+                        Words.innerHTML = Words.innerHTML + str;
+                  }
+                });
+                Q_TalkWords.value = '';
+            }
+
+            // <!-- click btn -->
+            TalkSub.onclick = function(){
+                Talk_func();
+            }
+            PieSub.onclick = function(){
+                Pie_func();
+            }
+
+            // <!-- click Spacekey -->
+            Q_TalkWords.addEventListener("keyup", function(event) {
+                if (event.keyCode === 13) {
+                    event.preventDefault();
+                    document.getElementById("talksub").click();
+                    Talk_func();
+                }
+            });
+        }
+    </script>
+
+    </body>
+</html>

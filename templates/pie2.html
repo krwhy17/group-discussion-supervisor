@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>多個圓餅圖</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div>
+        <canvas id="pieChart1"></canvas>
+    </div>
+    <div>
+        <canvas id="pieChart2"></canvas>
+    </div>
+
+    <script>
+        // 圓餅圖 1 的數據
+        var data1 = {
+            labels: ['紅色', '藍色', '黃色'],
+            datasets: [{
+                data: [10, 20, 30],
+                backgroundColor: ['red', 'blue', 'yellow']
+            }]
+        };
+
+        // 圓餅圖 2 的數據
+        var data2 = {
+            labels: ['蘋果', '橘子', '梨'],
+            datasets: [{
+                data: [5, 15, 25],
+                backgroundColor: ['green', 'orange', 'purple']
+            }]
+        };
+
+        // 初始化圓餅圖 1
+        var ctx1 = document.getElementById('pieChart1').getContext('2d');
+        var pieChart1 = new Chart(ctx1, {
+            type: 'pie',
+            data: data1
+        });
+
+        // 初始化圓餅圖 2
+        var ctx2 = document.getElementById('pieChart2').getContext('2d');
+        var pieChart2 = new Chart(ctx2, {
+            type: 'pie',
+            data: data2
+        });
+    </script>
+</body>
+</html>
